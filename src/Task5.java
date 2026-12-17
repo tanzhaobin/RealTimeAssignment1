@@ -6,11 +6,9 @@ public class Task5 {
 
     public static void main(String[] args) {
 
-        // Create registration data
         ConcurrentHashMap<String, String> registrations =
                 new ConcurrentHashMap<>();
 
-        // Course codes
         String[] courses = {
                 "STIWK3014",
                 "STIDK3013",
@@ -19,7 +17,6 @@ public class Task5 {
                 "STQM1203"
         };
 
-        // Add 50 student registration records
         for (int i = 1; i <= 50; i++) {
 
             String studentID = String.format("S%03d", i);
@@ -29,7 +26,6 @@ public class Task5 {
             registrations.put(studentID, course);
         }
 
-        // Display thread names during parallel processing
         System.out.println("=== PARALLEL STREAM PROCESSING ===");
 
         registrations.entrySet()
@@ -46,7 +42,6 @@ public class Task5 {
                     );
                 });
 
-        // Count students for each course
         System.out.println("\n=== COURSE REGISTRATION COUNT ===");
 
         Map<String, Long> courseCounts =
@@ -66,7 +61,6 @@ public class Task5 {
                     + " students");
         }
 
-        // Identify the most popular course
         String popularCourse = "";
         long highestCount = 0;
 
